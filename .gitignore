@@ -1,0 +1,7 @@
+config.php
+uploads/certificates/*
+!uploads/certificates/.gitkeep
+!uploads/certificates/.htaccess
+.vscode/
+.idea/
+*.log

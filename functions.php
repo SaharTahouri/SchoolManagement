@@ -1,5 +1,7 @@
 <?php
 
+define("BASE_URL", "/school/");
+
 // convert persian & arabic digits to english
 function toEnglishDigits($text)
 {
