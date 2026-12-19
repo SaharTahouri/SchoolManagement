@@ -115,7 +115,8 @@ function logActivity(mysqli $conn, string $action, string $details = ""): void
 
 //========کیمیا==========
 // تبدیل تاریخ میلادی (مثل 2026-12-19) به شمسی (مثل 1405/09/28)
-function jalaliDate($gregorianDate) {
+function jalaliDate($gregorianDate)
+{
     if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $gregorianDate, $parts)) {
         return "";
     }
@@ -158,7 +159,8 @@ function jalaliDate($gregorianDate) {
 }
 
 // ذخیره پیام (success یا error) تا در صفحه بعد نمایش داده شود
-function setFlash($type, $message) {
+function setFlash($type, $message)
+{
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -166,7 +168,8 @@ function setFlash($type, $message) {
 }
 
 // گرفتن پیام ذخیره‌شده (فقط یک بار؛ بعد از خواندن پاک می‌شود)
-function getFlash() {
+function getFlash()
+{
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -178,6 +181,28 @@ function getFlash() {
     return $flash;
 }
 
+// ===== سحر =====
+// random password (8 chars): one lowercase, one uppercase, one digit, one special + 4 random
 
+function generatePassword()
+{
+    $characters = [
+        "abcdefghijklmnopqrstuvwxyz",
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "0123456789",
+        "!@#&*_?"
+    ];
 
+    $generatedPass = "";
 
+    foreach ($characters as $cat) {
+        $generatedPass .= str_shuffle($cat)[0];
+    }
+
+    $allChars = implode("", $characters);
+    for ($i = 0; $i < 4; $i++) {
+        $generatedPass .= str_shuffle($allChars)[0];
+    }
+
+    return str_shuffle($generatedPass);
+}
