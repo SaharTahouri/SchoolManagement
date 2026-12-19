@@ -93,7 +93,27 @@ function roleTitle($role)
     ];
     return $titles[$role];
 }
-//B:
+
+// ===== سحر =====
+define("PASS_SCORE", 10);
+define("WEAK_AVERAGE", 12);
+
+function logActivity(mysqli $conn, string $action, string $details = ""): void
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    $userId  = isset($_SESSION["userId"]) ? (int)$_SESSION["userId"] : null;
+    $action  = mb_substr($action, 0, 100);
+    $details = mb_substr($details, 0, 255);
+
+    $stmt = $conn->prepare("INSERT INTO activity_log (userId, action, details) VALUES (?, ?, ?)");
+    $stmt->bind_param("iss", $userId, $action, $details);
+    $stmt->execute();
+    $stmt->close();
+}
+
+//========کیمیا==========
 // تبدیل تاریخ میلادی (مثل 2026-12-19) به شمسی (مثل 1405/09/28)
 function jalaliDate($gregorianDate) {
     if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $gregorianDate, $parts)) {
@@ -157,3 +177,7 @@ function getFlash() {
     unset($_SESSION["flash"]);
     return $flash;
 }
+
+
+
+
