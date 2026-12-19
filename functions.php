@@ -93,3 +93,22 @@ function roleTitle($role)
     ];
     return $titles[$role];
 }
+
+// ===== سحر =====
+define("PASS_SCORE", 10);
+define("WEAK_AVERAGE", 12);
+
+function logActivity(mysqli $conn, string $action, string $details = ""): void
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    $userId  = isset($_SESSION["userId"]) ? (int)$_SESSION["userId"] : null;
+    $action  = mb_substr($action, 0, 100);
+    $details = mb_substr($details, 0, 255);
+
+    $stmt = $conn->prepare("INSERT INTO activity_log (userId, action, details) VALUES (?, ?, ?)");
+    $stmt->bind_param("iss", $userId, $action, $details);
+    $stmt->execute();
+    $stmt->close();
+}
