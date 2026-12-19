@@ -112,3 +112,72 @@ function logActivity(mysqli $conn, string $action, string $details = ""): void
     $stmt->execute();
     $stmt->close();
 }
+
+//========کیمیا==========
+// تبدیل تاریخ میلادی (مثل 2026-12-19) به شمسی (مثل 1405/09/28)
+function jalaliDate($gregorianDate) {
+    if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $gregorianDate, $parts)) {
+        return "";
+    }
+    $gy = (int)$parts[1];
+    $gm = (int)$parts[2];
+    $gd = (int)$parts[3];
+
+    $daysBeforeMonth = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+
+    if ($gy > 1600) {
+        $jy = 979;
+        $gy -= 1600;
+    } else {
+        $jy = 0;
+        $gy -= 621;
+    }
+
+    $gy2 = ($gm > 2) ? ($gy + 1) : $gy;
+    $days = (365 * $gy) + intdiv($gy2 + 3, 4) - intdiv($gy2 + 99, 100) + intdiv($gy2 + 399, 400) - 80 + $gd + $daysBeforeMonth[$gm - 1];
+
+    $jy += 33 * intdiv($days, 12053);
+    $days %= 12053;
+    $jy += 4 * intdiv($days, 1461);
+    $days %= 1461;
+
+    if ($days > 365) {
+        $jy += intdiv($days - 1, 365);
+        $days = ($days - 1) % 365;
+    }
+
+    if ($days < 186) {
+        $jm = 1 + intdiv($days, 31);
+        $jd = 1 + ($days % 31);
+    } else {
+        $jm = 7 + intdiv($days - 186, 30);
+        $jd = 1 + (($days - 186) % 30);
+    }
+
+    return sprintf("%04d/%02d/%02d", $jy, $jm, $jd);
+}
+
+// ذخیره پیام (success یا error) تا در صفحه بعد نمایش داده شود
+function setFlash($type, $message) {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    $_SESSION["flash"] = ["type" => $type, "message" => $message];
+}
+
+// گرفتن پیام ذخیره‌شده (فقط یک بار؛ بعد از خواندن پاک می‌شود)
+function getFlash() {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    if (!isset($_SESSION["flash"])) {
+        return null;
+    }
+    $flash = $_SESSION["flash"];
+    unset($_SESSION["flash"]);
+    return $flash;
+}
+
+
+
+
