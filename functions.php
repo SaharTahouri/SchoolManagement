@@ -113,6 +113,54 @@ function logActivity(mysqli $conn, string $action, string $details = ""): void
     $stmt->close();
 }
 
+// random password (8 chars): one lowercase, one uppercase, one digit, one special + 4 random
+function generatePassword()
+{
+    $characters = [
+        "abcdefghijklmnopqrstuvwxyz",
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "0123456789",
+        "!@#&*_?"
+    ];
+
+    $generatedPass = "";
+
+    foreach ($characters as $cat) {
+        $generatedPass .= str_shuffle($cat)[0];
+    }
+
+    $allChars = implode("", $characters);
+    for ($i = 0; $i < 4; $i++) {
+        $generatedPass .= str_shuffle($allChars)[0];
+    }
+
+    return str_shuffle($generatedPass);
+}
+
+// school settings (one row with id = 1); default values are returned if the row doesn't exist
+function getSettings($conn)
+{
+    $result = $conn->query("SELECT schoolName, academicYear, currentTerm FROM settings WHERE id=1");
+    $settings = $result->fetch_assoc();
+
+    if ($settings === null) {
+        return ["schoolName" => "", "academicYear" => "", "currentTerm" => "first"];
+    }
+    return $settings;
+}
+
+// Persian name of a term ("first" or "second")
+function termTitle($term)
+{
+    if ($term === "first") {
+        return "نیم‌سال اول";
+    }
+    if ($term === "second") {
+        return "نیم‌سال دوم";
+    }
+    return "";
+}
+
 //========کیمیا==========
 // تبدیل تاریخ میلادی (مثل 2026-12-19) به شمسی (مثل 1405/09/28)
 function jalaliDate($gregorianDate)
@@ -179,30 +227,4 @@ function getFlash()
     $flash = $_SESSION["flash"];
     unset($_SESSION["flash"]);
     return $flash;
-}
-
-// ===== سحر =====
-// random password (8 chars): one lowercase, one uppercase, one digit, one special + 4 random
-
-function generatePassword()
-{
-    $characters = [
-        "abcdefghijklmnopqrstuvwxyz",
-        "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
-        "0123456789",
-        "!@#&*_?"
-    ];
-
-    $generatedPass = "";
-
-    foreach ($characters as $cat) {
-        $generatedPass .= str_shuffle($cat)[0];
-    }
-
-    $allChars = implode("", $characters);
-    for ($i = 0; $i < 4; $i++) {
-        $generatedPass .= str_shuffle($allChars)[0];
-    }
-
-    return str_shuffle($generatedPass);
 }

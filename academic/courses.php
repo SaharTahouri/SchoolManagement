@@ -99,22 +99,50 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if ($course === null) {
             setFlash("error", "درس پیدا نشد.");
         } else {
-            // A course that is assigned to a class cannot be deleted
-            $stm = $conn->prepare("SELECT COUNT(*) AS total FROM class_courses WHERE courseId=?");
-            $stm->bind_param("i", $courseId);
+            // A course is "in use" only when grades or weekly schedule rows exist for it.
+            // The empty links to classes (only a teacher assignment) are removed with the course.
+            $stm = $conn->prepare("SELECT
+                (SELECT COUNT(*) FROM grades g JOIN class_courses cc ON cc.id = g.classCourseId WHERE cc.courseId=?) AS gradeCount,
+                (SELECT COUNT(*) FROM schedule s JOIN class_courses cc ON cc.id = s.classCourseId WHERE cc.courseId=?) AS scheduleCount");
+            $stm->bind_param("ii", $courseId, $courseId);
             $stm->execute();
-            $used = $stm->get_result()->fetch_assoc()["total"];
+            $used = $stm->get_result()->fetch_assoc();
             $stm->close();
 
-            if ($used > 0) {
-                setFlash("error", "این درس به کلاس‌ها اختصاص داده شده و قابل حذف نیست.");
+            if ((int)$used["gradeCount"] > 0) {
+                setFlash("error", "برای درس «" . $course["name"] . "» نمره ثبت شده و قابل حذف نیست.");
+            } elseif ((int)$used["scheduleCount"] > 0) {
+                setFlash("error", "درس «" . $course["name"] . "» در برنامه هفتگی کلاس‌ها استفاده شده است. ابتدا آن را از برنامه بردارید.");
             } else {
-                $stm = $conn->prepare("DELETE FROM courses WHERE id=? AND gradeLevelId=?");
-                $stm->bind_param("ii", $courseId, $gradeLevelId);
-                $stm->execute();
-                $stm->close();
-                logActivity($conn, "delete_course", "درس: " . $course["name"]);
-                setFlash("success", "درس حذف شد.");
+                $deleted = false;
+                $conn->begin_transaction();
+                try {
+                    $stm = $conn->prepare("DELETE FROM class_courses WHERE courseId=?");
+                    $stm->bind_param("i", $courseId);
+                    $firstDone = $stm->execute();
+                    $stm->close();
+
+                    $stm = $conn->prepare("DELETE FROM courses WHERE id=? AND gradeLevelId=?");
+                    $stm->bind_param("ii", $courseId, $gradeLevelId);
+                    $secondDone = $stm->execute();
+                    $stm->close();
+
+                    if ($firstDone && $secondDone) {
+                        $conn->commit();
+                        $deleted = true;
+                    } else {
+                        $conn->rollback();
+                    }
+                } catch (mysqli_sql_exception $e) {
+                    $conn->rollback();
+                }
+
+                if ($deleted) {
+                    logActivity($conn, "delete_course", "درس: " . $course["name"]);
+                    setFlash("success", "درس حذف شد.");
+                } else {
+                    setFlash("error", "این درس در بخش‌های دیگر استفاده شده و حذف نمی‌شود.");
+                }
             }
         }
     }
