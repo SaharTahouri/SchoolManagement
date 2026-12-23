@@ -82,22 +82,56 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (isset($_POST["status"]) && is_array($_POST["status"])) {
         $submitted = $_POST["status"];
     }
+    $submittedMinutes = [];
+    if (isset($_POST["minutes"]) && is_array($_POST["minutes"])) {
+        $submittedMinutes = $_POST["minutes"];
+    }
 
     $recordedBy = (int)$_SESSION["userId"];
     $allowed = ["present", "absent", "late"];
 
+    // Validate everything first, so nothing is saved if one value is wrong
+    $items = [];
+    $error = "";
+    foreach ($submitted as $studentId => $value) {
+        $studentId = (int)$studentId;
+
+        // The student must really belong to the selected class
+        if (!isset($students[$studentId])) {
+            continue;
+        }
+        if (!is_string($value) || !in_array($value, $allowed, true)) {
+            continue;
+        }
+
+        $minutes = null;
+        if ($value === "late") {
+            $rawMinutes = "";
+            if (isset($submittedMinutes[$studentId]) && is_string($submittedMinutes[$studentId])) {
+                $rawMinutes = trim(toEnglishDigits($submittedMinutes[$studentId]));
+            }
+            if (!preg_match('/^\d{1,3}$/', $rawMinutes) || (int)$rawMinutes < 1 || (int)$rawMinutes > 120) {
+                $error = "مدت تأخیر «" . $students[$studentId]["firstName"] . " " . $students[$studentId]["lastName"] . "» باید عددی بین ۱ تا ۱۲۰ دقیقه باشد.";
+                break;
+            }
+            $minutes = (int)$rawMinutes;
+        }
+
+        $items[] = [$studentId, $value, $minutes];
+    }
+
+    if ($error !== "") {
+        setFlash("error", $error);
+        header("location: " . $backUrl);
+        exit;
+    }
+
     $conn->begin_transaction();
     try {
-        foreach ($submitted as $studentId => $value) {
-            $studentId = (int)$studentId;
-
-            // The student must really belong to the selected class
-            if (!isset($students[$studentId])) {
-                continue;
-            }
-            if (!is_string($value) || !in_array($value, $allowed, true)) {
-                continue;
-            }
+        foreach ($items as $item) {
+            $studentId = $item[0];
+            $value = $item[1];
+            $minutes = $item[2];
 
             if ($value === "present") {
                 // Present = no row
@@ -107,8 +141,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $stm->close();
             } else {
                 // Absent or late: insert, or update if a row already exists
-                $stm = $conn->prepare("INSERT INTO attendance (studentId, attendanceDate, status, recordedBy) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE status=VALUES(status), recordedBy=VALUES(recordedBy)");
-                $stm->bind_param("issi", $studentId, $date, $value, $recordedBy);
+                // (minutes is NULL for absent)
+                $stm = $conn->prepare("INSERT INTO attendance (studentId, attendanceDate, status, lateMinutes, recordedBy) VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE status=VALUES(status), lateMinutes=VALUES(lateMinutes), recordedBy=VALUES(recordedBy)");
+                $stm->bind_param("issii", $studentId, $date, $value, $minutes, $recordedBy);
                 $stm->execute();
                 $stm->close();
             }
@@ -129,13 +164,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 // ---------- Load saved attendance of this date ----------
 $saved = [];
+$savedMinutes = [];
 if ($selectedClass !== null && count($students) > 0) {
-    $stm = $conn->prepare("SELECT a.studentId, a.status FROM attendance a JOIN student_profiles sp ON sp.userId = a.studentId WHERE sp.classId=? AND a.attendanceDate=?");
+    $stm = $conn->prepare("SELECT a.studentId, a.status, a.lateMinutes FROM attendance a JOIN student_profiles sp ON sp.userId = a.studentId WHERE sp.classId=? AND a.attendanceDate=?");
     $stm->bind_param("is", $classId, $date);
     $stm->execute();
     $result = $stm->get_result();
     while ($row = $result->fetch_assoc()) {
         $saved[(int)$row["studentId"]] = $row["status"];
+        $savedMinutes[(int)$row["studentId"]] = $row["lateMinutes"];
     }
     $stm->close();
 }
@@ -191,21 +228,27 @@ include "../includes/header.php";
                         <?php foreach ($students as $student) {
                             $id = (int)$student["id"];
                             $current = isset($saved[$id]) ? $saved[$id] : "present";
+                            $currentMinutes = (isset($savedMinutes[$id]) && $savedMinutes[$id] !== null) ? (int)$savedMinutes[$id] : "";
                             $disabled = $canEdit ? "" : "disabled";
                         ?>
                             <tr>
                                 <td><?php echo htmlspecialchars($student["firstName"] . " " . $student["lastName"]); ?></td>
                                 <td>
-                                    <div class="d-flex gap-3">
+                                    <div class="d-flex gap-3 align-items-center flex-wrap">
                                         <label>
-                                            <input type="radio" name="status[<?php echo $id; ?>]" value="present" <?php echo ($current === "present") ? "checked" : ""; ?> <?php echo $disabled; ?>> حاضر
+                                            <input type="radio" class="status-radio" name="status[<?php echo $id; ?>]" value="present" <?php echo ($current === "present") ? "checked" : ""; ?> <?php echo $disabled; ?>> حاضر
                                         </label>
                                         <label>
-                                            <input type="radio" name="status[<?php echo $id; ?>]" value="absent" <?php echo ($current === "absent") ? "checked" : ""; ?> <?php echo $disabled; ?>> غایب
+                                            <input type="radio" class="status-radio" name="status[<?php echo $id; ?>]" value="absent" <?php echo ($current === "absent") ? "checked" : ""; ?> <?php echo $disabled; ?>> غایب
                                         </label>
                                         <label>
-                                            <input type="radio" name="status[<?php echo $id; ?>]" value="late" <?php echo ($current === "late") ? "checked" : ""; ?> <?php echo $disabled; ?>> تأخیر
+                                            <input type="radio" class="status-radio" name="status[<?php echo $id; ?>]" value="late" <?php echo ($current === "late") ? "checked" : ""; ?> <?php echo $disabled; ?>> تأخیر
                                         </label>
+                                        <input type="text" inputmode="numeric" maxlength="3" dir="ltr" placeholder="دقیقه"
+                                               class="form-control form-control-sm minutes-input" style="width: 90px;"
+                                               name="minutes[<?php echo $id; ?>]"
+                                               value="<?php echo $currentMinutes; ?>"
+                                               <?php echo ($current === "late" && $canEdit) ? "" : "disabled"; ?>>
                                     </div>
                                 </td>
                             </tr>
@@ -219,6 +262,23 @@ include "../includes/header.php";
             </div>
         </div>
     </form>
+
+    <?php if ($canEdit) { ?>
+        <script>
+            // Enable the minutes box only when "late" is selected
+            document.querySelectorAll(".status-radio").forEach(function (radio) {
+                radio.addEventListener("change", function () {
+                    var row = radio.closest("td");
+                    var box = row.querySelector(".minutes-input");
+                    var isLate = row.querySelector(".status-radio[value='late']").checked;
+                    box.disabled = !isLate;
+                    if (!isLate) {
+                        box.value = "";
+                    }
+                });
+            });
+        </script>
+    <?php } ?>
 <?php } ?>
 
 <?php include "../includes/footer.php"; ?>
