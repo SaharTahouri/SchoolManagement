@@ -154,6 +154,7 @@ CREATE TABLE attendance (
     studentId INT NOT NULL,
     attendanceDate DATE NOT NULL,
     status ENUM('absent','late') NOT NULL,
+    lateMinutes SMALLINT UNSIGNED NULL DEFAULT NULL,
     justified BOOLEAN NOT NULL DEFAULT FALSE,
     recordedBy INT NOT NULL,
 
