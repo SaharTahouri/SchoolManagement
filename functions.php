@@ -173,6 +173,99 @@ function isTermApproved($conn, $classId, $term)
     return ($row !== null && $row["status"] === "approved");
 }
 
+// a number like 15.5 or 12 (without useless zeros); empty text if there is no number
+function formatScore($value)
+{
+    if ($value === null) {
+        return "";
+    }
+    return rtrim(rtrim(number_format($value, 2, ".", ""), "0"), ".");
+}
+
+// Report card of one student in one term.
+// Returns null if the student does not exist or does not have a class yet.
+// The result has: student (name, class...), term, approved (final approval of the term),
+// rows (course, coefficient, teacher, score), average (weighted), passed, gradedCount, courseCount, complete
+function getReportCard($conn, $studentId, $term)
+{
+    $stm = $conn->prepare("SELECT u.id, u.firstName, u.lastName, u.fatherName, u.nationalCode,
+        sp.classId, c.name AS className, g.name AS gradeName
+        FROM users u
+        JOIN student_profiles sp ON sp.userId = u.id
+        JOIN classes c ON c.id = sp.classId
+        JOIN grade_levels g ON g.id = c.gradeLevelId
+        WHERE u.id=? AND u.role='student'");
+    $stm->bind_param("i", $studentId);
+    $stm->execute();
+    $student = $stm->get_result()->fetch_assoc();
+    $stm->close();
+
+    if ($student === null) {
+        return null;
+    }
+
+    // all courses of the class of the student, with the grade of this term (if there is one)
+    $stm = $conn->prepare("SELECT co.name AS courseName, co.coefficient, t.firstName AS teacherFirstName, t.lastName AS teacherLastName, gr.score
+        FROM class_courses cc
+        JOIN courses co ON co.id = cc.courseId
+        LEFT JOIN teachers t ON t.id = cc.teacherId
+        LEFT JOIN grades gr ON gr.classCourseId = cc.id AND gr.studentId = ? AND gr.term = ?
+        WHERE cc.classId = ?
+        ORDER BY co.name");
+    $stm->bind_param("isi", $studentId, $term, $student["classId"]);
+    $stm->execute();
+    $result = $stm->get_result();
+
+    $rows = [];
+    $weightedSum = 0;
+    $coefficientSum = 0;
+    $gradedCount = 0;
+
+    while ($row = $result->fetch_assoc()) {
+        $score = ($row["score"] === null) ? null : (float)$row["score"];
+        $coefficient = (float)$row["coefficient"];
+
+        $teacherName = "";
+        if ($row["teacherFirstName"] !== null) {
+            $teacherName = $row["teacherFirstName"] . " " . $row["teacherLastName"];
+        }
+
+        // only the courses that have a grade are used for the average
+        if ($score !== null) {
+            $weightedSum += $score * $coefficient;
+            $coefficientSum += $coefficient;
+            $gradedCount++;
+        }
+
+        $rows[] = [
+            "courseName" => $row["courseName"],
+            "coefficient" => $coefficient,
+            "teacherName" => $teacherName,
+            "score" => $score
+        ];
+    }
+    $stm->close();
+
+    $average = null;
+    $passed = null;
+    if ($coefficientSum > 0) {
+        $average = round($weightedSum / $coefficientSum, 2);
+        $passed = ($average >= PASS_SCORE);
+    }
+
+    return [
+        "student" => $student,
+        "term" => $term,
+        "approved" => isTermApproved($conn, (int)$student["classId"], $term),
+        "rows" => $rows,
+        "average" => $average,
+        "passed" => $passed,
+        "gradedCount" => $gradedCount,
+        "courseCount" => count($rows),
+        "complete" => (count($rows) > 0 && $gradedCount === count($rows))
+    ];
+}
+
 //========کیمیا==========
 // تبدیل تاریخ میلادی (مثل 2026-12-19) به شمسی (مثل 1405/09/28)
 function jalaliDate($gregorianDate)

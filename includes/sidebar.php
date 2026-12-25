@@ -8,6 +8,7 @@ $menus = [
         ["executive/students.php", "پرونده دانش‌آموزان", "id"],
         ["executive/teachers.php", "معلمان", "user"],
         ["executive/grades.php", "نمرات", "cap"],
+        ["executive/report-card.php", "کارنامه", "check"],
         ["principal/staff.php", "حساب معاونان", "users"],
         ["principal/term-status.php", "تأیید نهایی نمرات", "lock"],
         ["principal/settings.php", "تنظیمات مدرسه", "shield"],
@@ -40,6 +41,7 @@ $menus = [
         ["executive/students.php", "پرونده دانش‌آموزان", "id"],
         ["executive/teachers.php", "معلمان", "user"],
         ["executive/grades.php", "نمرات", "cap"],
+        ["executive/report-card.php", "کارنامه", "check"],
         ["shared/announcements.php", "اطلاعیه‌ها", "alert"],
         ["shared/change-password.php", "تغییر رمز عبور", "lock"]
     ],
