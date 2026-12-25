@@ -559,3 +559,95 @@ body {
         padding: 1rem;
     }
 }
+
+/* ===== سحر: کارنامه و چاپ ===== */
+.report-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.report-head {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.report-head h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: .25rem;
+}
+
+.report-draft {
+    display: inline-block;
+    margin-top: .5rem;
+    padding: .2rem .8rem;
+    border: 1.5px dashed var(--danger);
+    color: var(--danger);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.report-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: .5rem 1rem;
+    margin-bottom: 1rem;
+    font-size: .95rem;
+}
+
+.report-info span {
+    display: block;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+.report-summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+@media print {
+
+    .app-navbar,
+    .app-sidebar,
+    .app-footer,
+    .alert-soft,
+    .no-print {
+        display: none !important;
+    }
+
+    .app-layout {
+        display: block !important;
+    }
+
+    .app-content {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+
+    .report-card {
+        border: 1px solid #000;
+        border-radius: 0;
+        margin: 0;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .report-card:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+}
