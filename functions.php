@@ -161,6 +161,18 @@ function termTitle($term)
     return "";
 }
 
+// true if the grades of this class are final (approved by the principal) in this term
+function isTermApproved($conn, $classId, $term)
+{
+    $stm = $conn->prepare("SELECT status FROM term_status WHERE classId=? AND term=?");
+    $stm->bind_param("is", $classId, $term);
+    $stm->execute();
+    $row = $stm->get_result()->fetch_assoc();
+    $stm->close();
+
+    return ($row !== null && $row["status"] === "approved");
+}
+
 //========کیمیا==========
 // تبدیل تاریخ میلادی (مثل 2026-12-19) به شمسی (مثل 1405/09/28)
 function jalaliDate($gregorianDate)
