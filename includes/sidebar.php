@@ -5,6 +5,9 @@ $menus = [
     "principal" => [
         ["principal/index.php", "داشبورد", "chart"],
         ["shared/approvals.php", "تأیید ثبت‌نام", "check"],
+        ["executive/students.php", "پرونده دانش‌آموزان", "id"],
+        ["executive/teachers.php", "معلمان", "user"],
+        ["executive/grades.php", "نمرات", "cap"],
         ["principal/staff.php", "حساب معاونان", "users"],
         ["principal/term-status.php", "تأیید نهایی نمرات", "lock"],
         ["principal/settings.php", "تنظیمات مدرسه", "shield"],
@@ -34,6 +37,9 @@ $menus = [
         ["academic/justifications.php", "بررسی گواهی‌ها", "check"],
         ["academic/analysis.php", "تحلیل تحصیلی", "chart"],
         ["executive/classes.php", "کلاس‌ها", "users"],
+        ["executive/students.php", "پرونده دانش‌آموزان", "id"],
+        ["executive/teachers.php", "معلمان", "user"],
+        ["executive/grades.php", "نمرات", "cap"],
         ["shared/announcements.php", "اطلاعیه‌ها", "alert"],
         ["shared/change-password.php", "تغییر رمز عبور", "lock"]
     ],
