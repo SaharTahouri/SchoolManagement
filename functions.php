@@ -266,6 +266,16 @@ function getReportCard($conn, $studentId, $term)
     ];
 }
 
+// date and time (like 2026-12-19 14:30:05) in the Jalali calendar: 1405/09/28 14:30:05
+function jalaliDateTime($dateTime)
+{
+    $date = jalaliDate($dateTime);
+    if ($date === "") {
+        return "";
+    }
+    return $date . " " . substr($dateTime, 11, 8);
+}
+
 //========کیمیا==========
 // تبدیل تاریخ میلادی (مثل 2026-12-19) به شمسی (مثل 1405/09/28)
 function jalaliDate($gregorianDate)
