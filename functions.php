@@ -276,6 +276,26 @@ function jalaliDateTime($dateTime)
     return $date . " " . substr($dateTime, 11, 8);
 }
 
+// runs a SQL query that gives one number named "total" (like SELECT COUNT(*) AS total ...)
+// and returns that number. Only use it with fixed queries, never with text from the user.
+function countFrom($conn, $sql)
+{
+    $result = $conn->query($sql);
+    $row = $result->fetch_assoc();
+    return (int)$row["total"];
+}
+
+// the same, but the query has one "?" for the term ("first" or "second")
+function countFromTerm($conn, $sql, $term)
+{
+    $stm = $conn->prepare($sql);
+    $stm->bind_param("s", $term);
+    $stm->execute();
+    $row = $stm->get_result()->fetch_assoc();
+    $stm->close();
+    return (int)$row["total"];
+}
+
 //========کیمیا==========
 // تبدیل تاریخ میلادی (مثل 2026-12-19) به شمسی (مثل 1405/09/28)
 function jalaliDate($gregorianDate)
