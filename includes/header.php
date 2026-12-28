@@ -19,7 +19,7 @@ if (!isset($_SESSION["userId"])) {
 }
 
 if (!isset($pageTitle)) {
-    $pageTitle = "سامانه مدیریت مدرسه";
+    $pageTitle = "زنگ";
 }
 
 // One-time message (success or error) saved by setFlash()
@@ -33,6 +33,7 @@ $flash = getFlash();
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
     <link rel="stylesheet" href="<?php echo $baseUrl; ?>assets/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="<?php echo $baseUrl; ?>assets/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="<?php echo $baseUrl; ?>assets/img/favicon.svg">
 </head>
 <body>
 <?php include __DIR__ . "/../icons.php"; ?>
@@ -40,8 +41,8 @@ $flash = getFlash();
 <nav class="app-navbar">
     <div class="container-fluid px-3 px-md-4 d-flex align-items-center justify-content-between">
         <a href="<?php echo $baseUrl; ?>dashboard.php" class="app-brand">
-            <span class="brand-mark"><?php echo icon("cap"); ?></span>
-            <span>سامانه مدیریت مدرسه</span>
+            <span class="brand-mark"><?php echo icon("bell"); ?></span>
+            <span class="brand-name">زنگ</span>
         </a>
 
         <div class="user-chip">

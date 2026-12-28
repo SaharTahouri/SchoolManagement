@@ -52,7 +52,6 @@ $menus = [
         ["student/grades.php", "نمرات", "cap"],
         ["student/report-card.php", "کارنامه", "check"],
         ["student/attendance.php", "غیبت و تأخیر", "users"],
-        ["student/justify.php", "ارسال گواهی غیبت", "shield"],
         ["shared/announcements.php", "اطلاعیه‌ها", "alert"],
         ["shared/change-password.php", "تغییر رمز عبور", "lock"]
     ]
