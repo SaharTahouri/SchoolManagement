@@ -1,6 +1,6 @@
 </main>
 </div>
 
-<footer class="app-footer">سامانه مدیریت مدرسه</footer>
+<footer class="app-footer">زنگ، سامانه مدیریت مدرسه</footer>
 </body>
 </html>
