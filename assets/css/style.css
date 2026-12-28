@@ -7,12 +7,15 @@
 }
 
 :root {
-    --primary: #4f46e5;
-    --primary-dark: #3730a3;
-    --accent: #06b6d4;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #e5e7eb;
+    --primary: #2563eb;
+    --primary-dark: #1e2a5e;
+    --accent: #12945f;
+    --sun: #ffc62b;
+    --coral: #f4604c;
+    --violet: #7c5ce0;
+    --text: #1e2a5e;
+    --muted: #5b6488;
+    --border: #dfe6f6;
     --danger: #dc2626;
     --success: #16a34a;
     --bs-body-font-family: "Vazirmatn", Tahoma, sans-serif;
@@ -21,7 +24,7 @@
 body {
     font-family: var(--bs-body-font-family);
     color: var(--text);
-    background: #f3f4f8;
+    background: #f3f7ff;
 }
 
 /* icons */
@@ -200,7 +203,7 @@ body {
 .input-wrap .form-control:focus {
     background: #fff;
     border-color: var(--primary);
-    box-shadow: 0 0 0 .25rem rgba(79, 70, 229, .12);
+    box-shadow: 0 0 0 .25rem rgba(37, 99, 235, .12);
 }
 
 .input-wrap .form-control.is-invalid {
@@ -233,7 +236,7 @@ body {
 
 .toggle-pass:hover {
     color: var(--primary);
-    background: #eef2ff;
+    background: #e8f0ff;
 }
 
 .field-error {
@@ -265,7 +268,7 @@ body {
 .btn-brand:focus {
     color: #fff;
     transform: translateY(-1px);
-    box-shadow: 0 10px 20px -8px rgba(79, 70, 229, .6);
+    box-shadow: 0 10px 20px -8px rgba(37, 99, 235, .6);
 }
 
 /* alerts above forms */
@@ -400,7 +403,7 @@ body {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: #eef2ff;
+    background: #e8f0ff;
     color: var(--primary);
     font-weight: 700;
     display: flex;
@@ -511,7 +514,7 @@ body {
     transition: background .2s, color .2s;
 }
 .menu-link:hover {
-    background: #eef2ff;
+    background: #e8f0ff;
     color: var(--primary);
 }
 .menu-link.active {
@@ -558,6 +561,179 @@ body {
         width: 100%;
         padding: 1rem;
     }
+}
+
+/* ===== زنگ: رنگ و ظاهر ===== */
+:root {
+    --bs-body-color: #1e2a5e;
+    --bs-primary: #2563eb;
+    --bs-primary-rgb: 37, 99, 235;
+    --bs-link-color-rgb: 37, 99, 235;
+}
+
+/* ورود و ثبت‌نام */
+.auth-main {
+    background:
+        radial-gradient(circle at 0 100%, #fff1c2 0 140px, transparent 141px),
+        radial-gradient(circle at 100% 0, #d8f5e7 0 110px, transparent 111px),
+        #fff;
+}
+.gradient-surface { background: var(--primary); }
+.gradient-surface::before { background: var(--sun); }
+.gradient-surface::after { background: var(--accent); }
+.auth-side::before { width: 260px; height: 260px; top: -110px; }
+.auth-side::after { width: 200px; height: 200px; bottom: -100px; }
+.auth-side { padding: 3rem clamp(1.5rem, 5vw, 5rem); }
+
+.brand { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem; }
+.brand-word { font-size: clamp(3rem, 6vw, 5rem); font-weight: 900; line-height: 1.2; color: var(--sun); }
+.brand-logo {
+    width: 84px; height: 84px; margin: 0;
+    border-radius: 50%;
+    background: var(--sun);
+    color: var(--primary-dark);
+    box-shadow: 0 0 0 10px rgba(255, 198, 43, .3), 0 0 0 22px rgba(255, 198, 43, .14);
+}
+.brand-logo .icon { width: 46px; height: 46px; transform-origin: 50% 10%; animation: ring 1.4s ease-in-out .3s 2; }
+@keyframes ring {
+    0%, 100% { transform: rotate(0); }
+    15% { transform: rotate(18deg); }
+    30% { transform: rotate(-16deg); }
+    45% { transform: rotate(11deg); }
+    60% { transform: rotate(-7deg); }
+    75% { transform: rotate(3deg); }
+}
+.auth-side p { opacity: 1; }
+.auth-features { max-width: 520px; gap: .8rem; }
+.auth-features li {
+    background: #fff;
+    color: var(--text);
+    padding: .85rem 1rem;
+    border-radius: 16px;
+    font-weight: 500;
+}
+.auth-features li:nth-child(1) { background: var(--sun); }
+.auth-features li:nth-child(2) { background: #bff0d8; }
+.auth-features li:nth-child(3) { background: #ffd5cd; }
+.feature-icon { background: #fff; color: var(--primary-dark); }
+.period { white-space: nowrap; font-weight: 900; }
+.auth-title { font-size: 1.85rem; font-weight: 900; }
+
+.input-wrap .form-control { border-radius: 14px; border-width: 2px; background: #f7f9ff; }
+.btn-brand, .btn-brand:hover, .btn-brand:focus { background: var(--primary); border-radius: 14px; }
+.btn-brand { box-shadow: 0 5px 0 var(--primary-dark); }
+.btn-brand:hover, .btn-brand:focus { background: #1d55d6; box-shadow: 0 6px 0 var(--primary-dark); }
+.btn-brand:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--primary-dark); }
+
+/* نوار بالا */
+.app-navbar {
+    border-bottom: 0;
+    background:
+        linear-gradient(90deg, var(--sun) 25%, var(--accent) 0 50%, var(--primary) 0 75%, var(--coral) 0)
+        bottom / 100% 5px no-repeat #fff;
+    padding-bottom: calc(.75rem + 5px);
+}
+.brand-mark { width: 44px; height: 44px; border-radius: 50%; background: var(--sun); color: var(--primary-dark); }
+.brand-mark .icon { width: 1.5rem; height: 1.5rem; }
+.brand-name { font-size: 1.6rem; font-weight: 900; line-height: 1.2; }
+.avatar { background: #bff0d8; color: #0b5c3b; }
+.btn-logout { color: #b42a18; }
+.btn-logout:hover { color: #b42a18; }
+
+/* منوی کناری */
+.menu-link { border-radius: 14px; font-weight: 500; padding: .5rem .65rem; }
+.menu-link .icon { width: 2rem; height: 2rem; padding: .4rem; border-radius: 10px; }
+.menu-link:nth-child(4n+1) .icon { background: #e3edff; color: #2563eb; }
+.menu-link:nth-child(4n+2) .icon { background: #dcf6e9; color: #0d7a4d; }
+.menu-link:nth-child(4n+3) .icon { background: #fff0c2; color: #8a5a00; }
+.menu-link:nth-child(4n) .icon { background: #ffe3de; color: #c2331f; }
+.menu-link:hover { background: #f0f5ff; }
+.menu-link.active { background: var(--sun); color: var(--primary-dark); font-weight: 800; }
+.menu-link.active .icon { background: #fff; color: var(--primary-dark); }
+
+/* محتوا */
+.app-content h1.h4 {
+    font-weight: 900;
+    padding-inline-start: .85rem;
+    border-inline-start: 7px solid var(--sun);
+    border-radius: 4px;
+}
+.hero-card { border-radius: 26px; }
+.hero-card::before { width: 210px; height: 210px; top: -90px; inset-inline-end: -50px; }
+.hero-card::after { width: 130px; height: 130px; bottom: -65px; inset-inline-start: auto; inset-inline-end: 130px; }
+.role-badge { background: var(--sun); color: var(--primary-dark); font-weight: 700; }
+
+.card {
+    --bs-card-border-radius: 20px;
+    --bs-card-inner-border-radius: 18px;
+    --bs-card-border-color: var(--border);
+    --bs-card-color: var(--text);
+}
+.card.shadow-sm { box-shadow: 0 8px 24px -18px rgba(30, 42, 94, .35) !important; }
+
+/* کارت‌های آمار */
+.stat-card { --tone: #2563eb; --tint: #e3edff; --bs-card-bg: var(--tint); --bs-card-border-color: transparent; }
+.tone-success { --tone: #0d7a4d; --tint: #d5f4e5; }
+.tone-warning { --tone: #8a5a00; --tint: #ffedb3; }
+.tone-danger { --tone: #c2331f; --tint: #ffded8; }
+.tone-info { --tone: #0b6e8a; --tint: #d4f1fa; }
+.tone-secondary { --tone: #5b3fc4; --tint: #ece6ff; }
+.stat-title { color: var(--text); font-weight: 700; font-size: .92rem; }
+.stat-card .text-muted { color: #46507a !important; }
+.stat-card .display-6, .stat-card .h5 { color: var(--tone); font-weight: 900 !important; }
+.stat-card .h5 { font-size: 1.7rem; margin-top: .35rem; }
+.stat-icon { background: #fff; color: var(--tone); border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; }
+a:hover > .stat-card { outline: 3px solid var(--tone); }
+
+/* دکمه‌ها */
+.btn { --bs-btn-border-radius: 12px; --bs-btn-font-weight: 600; }
+.btn-sm { --bs-btn-border-radius: 10px; }
+.btn-primary {
+    --bs-btn-bg: #2563eb; --bs-btn-border-color: #2563eb;
+    --bs-btn-hover-bg: #1d55d6; --bs-btn-hover-border-color: #1d55d6;
+    --bs-btn-active-bg: #1949ba; --bs-btn-active-border-color: #1949ba;
+    --bs-btn-disabled-bg: #2563eb; --bs-btn-disabled-border-color: #2563eb;
+}
+.btn-success {
+    --bs-btn-bg: #0f8354; --bs-btn-border-color: #0f8354;
+    --bs-btn-hover-bg: #0c6d46; --bs-btn-hover-border-color: #0c6d46;
+    --bs-btn-active-bg: #0a5c3b; --bs-btn-active-border-color: #0a5c3b;
+}
+.btn-outline-primary {
+    --bs-btn-color: #1d4fc4; --bs-btn-border-color: #b9cdfa; --bs-btn-bg: #f0f5ff;
+    --bs-btn-hover-bg: #2563eb; --bs-btn-hover-border-color: #2563eb;
+    --bs-btn-active-bg: #1949ba; --bs-btn-active-border-color: #1949ba;
+}
+
+/* فرم و جدول */
+.form-control, .form-select { border-color: #ccd7f0; border-radius: 12px; color: var(--text); }
+.form-control-sm, .form-select-sm { border-radius: 10px; }
+.form-control:focus, .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 .25rem rgba(37, 99, 235, .15); }
+.table { --bs-table-color: var(--text); --bs-table-border-color: var(--border); }
+.table > thead > tr > th { background: #dfeaff; color: var(--primary-dark); font-weight: 800; border-bottom: 0; }
+.table > thead > tr > th:first-child { border-start-start-radius: 12px; border-end-start-radius: 12px; }
+.table > thead > tr > th:last-child { border-start-end-radius: 12px; border-end-end-radius: 12px; }
+.table-bordered > thead > tr > th { border-radius: 0 !important; }
+.table > tbody > tr:hover > * { --bs-table-bg-state: #fff8e1; }
+.badge { border-radius: 99px; padding: .45em .8em; }
+.page-link { border-radius: 10px; margin-inline: 2px; }
+.alert { border-radius: 16px; }
+.app-footer { font-weight: 600; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
+
+@media (max-width: 991.98px) {
+    .auth-side::before { width: 150px; height: 150px; top: -70px; }
+    .auth-side::after { display: none; }
+    .brand { margin-bottom: 1.25rem; gap: 1.25rem; }
+    .brand-word { font-size: 2.6rem; }
+    .brand-logo { width: 56px; height: 56px; margin: 0 8px 0 0; box-shadow: 0 0 0 8px rgba(255, 198, 43, .25); }
+    .brand-logo .icon { width: 30px; height: 30px; }
+    .auth-side h2 { margin-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand-logo .icon { animation: none; }
 }
 
 /* ===== سحر: کارنامه و چاپ ===== */
@@ -650,4 +826,35 @@ body {
         break-after: auto;
         page-break-after: auto;
     }
+}
+/* موبایل: دایره‌ها روی متن نیایند و جدول‌ها از صفحه بیرون نزنند */
+@media (max-width: 575.98px) {
+    .hero-card::before { width: 120px; height: 120px; top: -60px; inset-inline-end: -40px; }
+    .hero-card::after { width: 80px; height: 80px; bottom: -50px; inset-inline-end: 24px; }
+}
+@media screen and (max-width: 991.98px) {
+    .app-content .card-body:has(> table) { overflow-x: auto; }
+}
+
+/* ===== زرد آفتابی به‌جای آبی در ورود و بالای صفحه‌ها ===== */
+.gradient-surface { background: #ffd54f; color: var(--text); }
+.gradient-surface::before { background: #fff; opacity: .45; }
+.gradient-surface::after { background: #6fd3a3; }
+.brand-word { color: var(--primary-dark); }
+.brand-logo { background: #fff; box-shadow: 0 0 0 10px rgba(255, 255, 255, .5), 0 0 0 22px rgba(255, 255, 255, .25); }
+.auth-features li:nth-child(1) { background: #fff; }
+.auth-features li:nth-child(1) .feature-icon { background: #fff0c2; }
+.role-badge { background: #fff; }
+
+/* دکمه و لینک‌های ورود و ثبت‌نام: سبز */
+.auth-main { --primary: #0f8354; }
+.btn-brand { box-shadow: 0 5px 0 #0a5c3b; }
+.btn-brand, .btn-brand:focus { background: #0f8354; }
+.btn-brand:hover { background: #0c6d46; box-shadow: 0 6px 0 #0a5c3b; }
+.btn-brand:active { box-shadow: 0 1px 0 #0a5c3b; }
+.auth-main .input-wrap .form-control:focus { box-shadow: 0 0 0 .25rem rgba(15, 131, 84, .15); }
+.auth-main .toggle-pass:hover { background: #e2f5ec; }
+
+@media (max-width: 991.98px) {
+    .brand-logo { box-shadow: 0 0 0 8px rgba(255, 255, 255, .5); }
 }
