@@ -1,4 +1,4 @@
-// show & hide password
+// نمایش و مخفی کردن پسورد
 const toggleButtons = document.querySelectorAll(".toggle-pass");
 
 toggleButtons.forEach((button) => {
@@ -12,7 +12,7 @@ toggleButtons.forEach((button) => {
     });
 });
 
-// password strength checker (only for register page)
+// قدرت پسورد (فقط برای صقحهٔ ثبت‌نام)
 const passwordInput = document.getElementById("password");
 const rules = document.querySelectorAll(".rules li");
 const strengthBar = document.getElementById("strength-bar");

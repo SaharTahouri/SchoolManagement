@@ -22,7 +22,7 @@ if ($cert === null || ($role === "student" && (int)$cert["studentId"] !== $userI
     exit;
 }
 
-$path = __DIR__ . "/../uploads/certificates/" . basename($cert["storedName"]);
+$path = CERTIFICATE_PATH . basename($cert["storedName"]);
 if (!is_file($path)) {
     http_response_code(404);
     echo "فایل پیدا نشد.";

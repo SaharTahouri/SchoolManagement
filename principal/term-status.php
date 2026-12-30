@@ -5,7 +5,6 @@ requireRole(["principal"]);
 $terms = ["first", "second"];
 $settings = getSettings($conn);
 
-// The term comes from the form on POST, from the URL on GET. The term of the school is the default.
 $term = $settings["currentTerm"];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $term = postValue("term");
@@ -37,7 +36,7 @@ function loadClasses($conn, $term, $onlyClassId)
 
     $classes = [];
     while ($row = $result->fetch_assoc()) {
-        // every active student needs a grade in every course of the class
+        // تمام دانش‌آموزان فعال باید در تمامی درس‌های کلاس خودشان، نمره داشته باشند
         $row["expected"] = (int)$row["studentCount"] * (int)$row["courseCount"];
         $row["missing"] = max(0, $row["expected"] - (int)$row["gradeCount"]);
         $row["approved"] = ($row["status"] === "approved");
