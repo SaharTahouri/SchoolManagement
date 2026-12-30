@@ -12,12 +12,9 @@
     .board-doodle { position: absolute; left: 1.5rem; top: 50%; translate: 0 -50%; width: 120px; fill: none; stroke: #f4f7ee; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
     .chalk { position: absolute; bottom: -12px; left: 12%; width: 46px; height: 9px; border-radius: 3px; background: #fff; box-shadow: 58px 0 0 #ffd54f, 116px 0 0 #ff9d8a; }
 
-    /* کارت‌های آمار: برگه‌ی چسبی */
-    .stat-card { border-radius: 4px 4px 22px 4px !important; rotate: -.8deg; box-shadow: 0 14px 16px -14px rgba(30,42,94,.55); transition: rotate .2s, translate .2s; }
-    .row > div:nth-child(even) .stat-card { rotate: .9deg; }
-    .row > div .stat-card:hover, a:hover > .stat-card { rotate: 0deg; translate: 0 -3px; }
-    .stat-card::before { content: ""; position: absolute; top: -10px; left: calc(50% - 38px); width: 76px; height: 22px; rotate: -3deg; background: rgba(255,255,255,.65); border-inline: 2px dotted rgba(30,42,94,.2); box-shadow: 0 1px 3px rgba(30,42,94,.15); }
-
+      /* کارت‌های پایین داشبورد: ساده و صاف */
+    .board ~ .card, .board ~ .row .card { margin-top: 0 !important; padding-top: 0 !important; border-radius: 20px !important; }
+    .board ~ .card::before, .board ~ .card::after, .board ~ .row .card::before, .board ~ .row .card::after { content: none !important; }
     /* بقیه کارت‌ها: برگه‌ی دفتر سیمی */
     .app-content .card:not(.stat-card) { margin-top: 10px; padding-top: 12px; border-radius: 8px 8px 18px 18px; }
     .app-content .card:not(.stat-card)::before { content: ""; position: absolute; top: -9px; inset-inline: 18px; height: 20px; pointer-events: none; background: radial-gradient(circle at 50% 75%, #c4cde6 4px, transparent 5px) 0 0 / 28px 20px repeat-x; }
