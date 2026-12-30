@@ -33,6 +33,8 @@ $flash = getFlash();
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
     <link rel="stylesheet" href="<?php echo $baseUrl; ?>assets/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="<?php echo $baseUrl; ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo $baseUrl; ?>assets/css/fonts.css">
+    <link rel="stylesheet" href="<?php echo $baseUrl; ?>assets/css/creative.css">
     <link rel="icon" type="image/svg+xml" href="<?php echo $baseUrl; ?>assets/img/favicon.svg">
 </head>
 <body>
@@ -40,10 +42,12 @@ $flash = getFlash();
 
 <nav class="app-navbar">
     <div class="container-fluid px-3 px-md-4 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+        <button type="button" class="brand-mark ring-bell" title="زنگ بزن!" aria-label="زنگ بزن"><?php echo icon("bell"); ?></button>
         <a href="<?php echo $baseUrl; ?>dashboard.php" class="app-brand">
-            <span class="brand-mark"><?php echo icon("bell"); ?></span>
             <span class="brand-name">زنگ</span>
         </a>
+        </div>
 
         <div class="user-chip">
             <div class="avatar"><?php echo htmlspecialchars(mb_substr($_SESSION["fullName"], 0, 1)); ?></div>
