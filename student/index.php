@@ -44,7 +44,7 @@ $pageTitle = "داشبورد دانش‌آموز";
 include "../includes/header.php";
 ?>
 
-<h1 class="h4 mb-4">خوش آمدید، <?php echo htmlspecialchars($_SESSION["fullName"]); ?></h1>
+<?php include "../includes/board.php"; ?>
 
 <div class="row g-3 mb-4">
     <div class="col-md-4">
