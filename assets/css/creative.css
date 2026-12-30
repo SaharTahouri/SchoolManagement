@@ -12,7 +12,7 @@
     .board-doodle { position: absolute; left: 1.5rem; top: 50%; translate: 0 -50%; width: 120px; fill: none; stroke: #f4f7ee; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
     .chalk { position: absolute; bottom: -12px; left: 12%; width: 46px; height: 9px; border-radius: 3px; background: #fff; box-shadow: 58px 0 0 #ffd54f, 116px 0 0 #ff9d8a; }
 
-       /* کارت‌های پایین داشبورد: ساده و صاف */
+      /* کارت‌های پایین داشبورد: ساده و صاف */
     .board ~ .card, .board ~ .row .card { margin-top: 0 !important; padding-top: 0 !important; border-radius: 20px !important; }
     .board ~ .card::before, .board ~ .card::after, .board ~ .row .card::before, .board ~ .row .card::after { content: none !important; }
     /* بقیه کارت‌ها: برگه‌ی دفتر سیمی */
