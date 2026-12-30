@@ -1,8 +1,18 @@
 <?php
 
-define("BASE_URL", "/school/");
+// مسیر مطلق پروژه روی دیسک (برای include, uploads, is_file...)
+// Example: C:/xampp/htdocs/school
+define("BASE_PATH", str_replace("\\", "/", __DIR__));
 
-// convert persian & arabic digits to english
+// آدرس پوشهٔ پروژه در مرورگر (برای links, css, redirects)
+// Example: /school/
+$docRoot = str_replace("\\", "/", realpath($_SERVER["DOCUMENT_ROOT"]));
+define("BASE_URL", substr(BASE_PATH, strlen($docRoot)) . "/");
+
+// پوشهٔ گواهی‌های آپلودشده
+define("CERTIFICATE_PATH", BASE_PATH . "/uploads/certificates/");
+
+// تبدیل اعداد فارسی و عربی به انگلیسی
 function toEnglishDigits($text)
 {
     $persian = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
@@ -14,7 +24,7 @@ function toEnglishDigits($text)
     return $text;
 }
 
-// check if input value is set (optionally trim whitespace)
+// آیا مقدار isset شده است (همراه با trim اختیازی)
 function postValue($name, $trim = true)
 {
     if (!isset($_POST[$name]) || !is_string($_POST[$name])) {
@@ -26,37 +36,35 @@ function postValue($name, $trim = true)
     return $_POST[$name];
 }
 
-// checksum of national code
+// checksum کد ملی
 function isValidNationalCode($code)
 {
-    if (!preg_match('/^\d{10}$/', $code)) {
-        return false;
-    }
-    // national code like 1111111111 aren't valid
-    if (preg_match('/^(\d)\1{9}$/', $code)) {
+    if (strlen($code) != 10 || !is_numeric($code) || $code == str_repeat($code[0], 10)) {
         return false;
     }
 
     $sum = 0;
+
     for ($i = 0; $i < 9; $i++) {
-        $sum += $code[$i] * (10 - $i);
+        $sum += (int)$code[$i] * (10 - $i);
     }
+
     $remainder = $sum % 11;
-    $checkDigit = (int)$code[9];
 
     if ($remainder < 2) {
-        return $checkDigit == $remainder;
+        return (int)$code[9] == $remainder;
+    } else {
+        return (int)$code[9] == 11 - $remainder;
     }
-    return $checkDigit == 11 - $remainder;
 }
 
-// create icon from icons.php
+// ساخت آیکون از فایل icons.php
 function icon($name, $extraClass = "")
 {
     return '<svg class="icon ' . $extraClass . '" aria-hidden="true"><use href="#i-' . $name . '"></use></svg>';
 }
 
-// show error message for a specific field
+// نمایش پیغام خطا برای یک فیلد خاص
 function showError($errors, $field)
 {
     if (isset($errors[$field])) {
@@ -64,7 +72,7 @@ function showError($errors, $field)
     }
 }
 
-// add "is-invalid" class to input field if there's an error
+// افزودن کلاس "is-invalid" به اینپوت درصورت وجود خطا
 function inputClass($errors, $field)
 {
     if (isset($errors[$field])) {
@@ -73,7 +81,7 @@ function inputClass($errors, $field)
     return "form-control";
 }
 
-// get old value to repopulate after validation error
+// مقدار قبلی اینپوت را بعداز رفرش و خطا، دوباره در اینپوت قرار می‌دهد
 function oldValue($old, $field)
 {
     if (isset($old[$field])) {
@@ -82,7 +90,7 @@ function oldValue($old, $field)
     return "";
 }
 
-// persian role title
+// تبدیل نقش‌ها به فارسی
 function roleTitle($role)
 {
     $titles = [
@@ -98,7 +106,7 @@ function roleTitle($role)
 define("PASS_SCORE", 10);
 define("WEAK_AVERAGE", 12);
 
-function logActivity(mysqli $conn, string $action, string $details = ""): void
+function logActivity(mysqli $conn, string $action, string $details = "")
 {
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
@@ -113,7 +121,7 @@ function logActivity(mysqli $conn, string $action, string $details = ""): void
     $stmt->close();
 }
 
-// random password (8 chars): one lowercase, one uppercase, one digit, one special + 4 random
+// پسورد رندوم ۸ کاراکتری
 function generatePassword()
 {
     $characters = [
@@ -137,7 +145,7 @@ function generatePassword()
     return str_shuffle($generatedPass);
 }
 
-// school settings (one row with id = 1); default values are returned if the row doesn't exist
+// تنظیمات مدرسه (یک ردیف: id = 1)
 function getSettings($conn)
 {
     $result = $conn->query("SELECT schoolName, academicYear, currentTerm FROM settings WHERE id=1");
@@ -149,7 +157,7 @@ function getSettings($conn)
     return $settings;
 }
 
-// Persian name of a term ("first" or "second")
+// نام فارسی برای هر نیم‌سال
 function termTitle($term)
 {
     if ($term === "first") {
@@ -276,8 +284,7 @@ function jalaliDateTime($dateTime)
     return $date . " " . substr($dateTime, 11, 8);
 }
 
-// runs a SQL query that gives one number named "total" (like SELECT COUNT(*) AS total ...)
-// and returns that number. Only use it with fixed queries, never with text from the user.
+// اجرای کوئری‌های دریافت تعداد ردیف‌ها
 function countFrom($conn, $sql)
 {
     $result = $conn->query($sql);

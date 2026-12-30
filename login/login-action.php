@@ -3,13 +3,13 @@ session_start();
 include "../config.php";
 include "../functions.php";
 
-// only POST requests are accepted
+// فقط متد POST می‌تواند به این صفحه درخواست بزند
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("location: login.php");
     exit;
 }
 
-// check if the user is temporarily locked out because of too many failed attempts
+// چک کردن این‌که آیا کاربر به‌خاطر تلاش‌های زیاد، موقتاً مسدود شده است یا نه
 if (isset($_SESSION["lockUntil"]) && $_SESSION["lockUntil"] > time()) {
     $remainingMinutes = ceil(($_SESSION["lockUntil"] - time()) / 60);
     $_SESSION["errors"] = ["general" => "تعداد تلاش‌های ناموفق زیاد بوده است. " . $remainingMinutes . " دقیقه دیگر دوباره تلاش کنید."];
@@ -22,7 +22,7 @@ $loginPassword = postValue("password", false);
 
 $errors = [];
 
-if (!preg_match('/^\d{10}$/', $loginNationalCode)) {
+if (strlen($loginNationalCode) != 10 || !is_numeric($loginNationalCode)) {
     $errors["nationalCode"] = "کد ملی باید ۱۰ رقم باشد.";
 }
 
@@ -48,7 +48,7 @@ $account = $result->fetch_assoc();
 $stm->close();
 $conn->close();
 
-// check if the account exists and the password is correct
+// چک کردن این‌که حساب وجود نداشته باشد و پسورد نادرست باشد
 if ($account === null || !password_verify($loginPassword, $account["password"])) {
     $failedAttempts = 0;
     if (isset($_SESSION["failedAttempts"])) {
@@ -56,7 +56,7 @@ if ($account === null || !password_verify($loginPassword, $account["password"]))
     }
     $failedAttempts++;
 
-    // lock out for 5 minutes after 5 failed attempts
+    // بعدار ۵ تلاش ناموفق، برای ۵ دفیفه کاربر را مسدود می‌کند
     if ($failedAttempts >= 5) {
         $_SESSION["lockUntil"] = time() + 5 * 60;
         $failedAttempts = 0;
@@ -69,7 +69,7 @@ if ($account === null || !password_verify($loginPassword, $account["password"]))
     exit;
 }
 
-// check if the account is active
+// اگر حساب غیرفعال باشد
 if ($account["status"] !== "active") {
     $statusMessages = [
         "pending" => "ثبت‌نام شما هنوز تأیید نشده است. لطفاً منتظر تأیید مدیر یا معاون اجرایی باشید.",
@@ -81,7 +81,7 @@ if ($account["status"] !== "active") {
     exit;
 }
 
-// successful login, reset failed attempts and lockout
+// ورود موفق: تعداد تلاش‌های ناموفق و مسدود شدن کاربر، ریست می‌شوند
 session_regenerate_id(true);
 unset($_SESSION["failedAttempts"]);
 unset($_SESSION["lockUntil"]);
@@ -90,5 +90,5 @@ $_SESSION["userId"] = $account["id"];
 $_SESSION["role"] = $account["role"];
 $_SESSION["fullName"] = $account["firstName"] . " " . $account["lastName"];
 
-header("location: ../dashboard.php");
+header("location: ../index.php");
 exit;

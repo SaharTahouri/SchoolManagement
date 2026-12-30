@@ -2,10 +2,10 @@
 require_once "../guard.php";
 requireRole(["principal"]);
 
-// ---------- Handle form submission ----------
+// مدیریت سابمیت شدن فرم
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $schoolName = postValue("schoolName");
-    $academicYear = str_replace("/", "-", toEnglishDigits(postValue("academicYear")));
+    $academicYear = str_replace("_", "-", toEnglishDigits(postValue("academicYear")));
     $currentTerm = postValue("currentTerm");
 
     $error = "";
@@ -21,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($error !== "") {
         setFlash("error", $error);
     } else {
-        // The settings table has only one row (id = 1): it is created if it doesn't exist
+        // جدول تنظیمات مدرسه، فقط یک ردیف دارد که اگر وجود نداشته باشد، ساخته می‌شود
         $stm = $conn->prepare("INSERT INTO settings (id, schoolName, academicYear, currentTerm) VALUES (1, ?, ?, ?) ON DUPLICATE KEY UPDATE schoolName=VALUES(schoolName), academicYear=VALUES(academicYear), currentTerm=VALUES(currentTerm)");
         $stm->bind_param("sss", $schoolName, $academicYear, $currentTerm);
         $stm->execute();
@@ -35,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
 }
 
-// ---------- Load data for display ----------
+// نمایش
 $settings = getSettings($conn);
 
 $pageTitle = "تنظیمات مدرسه";
