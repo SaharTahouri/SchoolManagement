@@ -1,0 +1,55 @@
+/* ===== حال‌وهوای کلاس و دفتر ===== */
+.ring-bell { border: 0; cursor: pointer; transform-origin: 50% 0; }
+.ring-bell.ringing { animation: ring 1s ease-in-out; }
+@keyframes ring { 0%,100% { transform: rotate(0) } 15% { transform: rotate(22deg) } 30% { transform: rotate(-19deg) } 45% { transform: rotate(13deg) } 60% { transform: rotate(-8deg) } 75% { transform: rotate(4deg) } }
+
+@media screen {
+    /* تخته‌سیاه */
+    .board { position: relative; color: #f4f7ee; background: radial-gradient(ellipse at 30% 20%, #3a6b57, #244a3c 70%); border: 12px solid #c98a4b; border-radius: 14px; box-shadow: inset 0 0 30px rgba(0,0,0,.35), 0 12px 22px -16px #000; padding: 1.5rem 2rem 2rem; }
+    .board h1 { font-size: clamp(2rem, 4vw, 3rem); margin: .25rem 0; }
+    .board p { margin: 0; opacity: .85; }
+    .board-date { display: inline-block; border-bottom: 3px dashed #ffd54f; color: #ffd54f; font-family: "Lalezar", sans-serif; font-size: 1.25rem; }
+    .board-doodle { position: absolute; left: 1.5rem; top: 50%; translate: 0 -50%; width: 120px; fill: none; stroke: #f4f7ee; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+    .chalk { position: absolute; bottom: -12px; left: 12%; width: 46px; height: 9px; border-radius: 3px; background: #fff; box-shadow: 58px 0 0 #ffd54f, 116px 0 0 #ff9d8a; }
+
+    /* کارت‌های آمار: برگه‌ی چسبی */
+    .stat-card { border-radius: 4px 4px 22px 4px !important; rotate: -.8deg; box-shadow: 0 14px 16px -14px rgba(30,42,94,.55); transition: rotate .2s, translate .2s; }
+    .row > div:nth-child(even) .stat-card { rotate: .9deg; }
+    .row > div .stat-card:hover, a:hover > .stat-card { rotate: 0deg; translate: 0 -3px; }
+    .stat-card::before { content: ""; position: absolute; top: -10px; left: calc(50% - 38px); width: 76px; height: 22px; rotate: -3deg; background: rgba(255,255,255,.65); border-inline: 2px dotted rgba(30,42,94,.2); box-shadow: 0 1px 3px rgba(30,42,94,.15); }
+
+    /* بقیه کارت‌ها: برگه‌ی دفتر سیمی */
+    .app-content .card:not(.stat-card) { margin-top: 10px; padding-top: 12px; border-radius: 8px 8px 18px 18px; }
+    .app-content .card:not(.stat-card)::before { content: ""; position: absolute; top: -9px; inset-inline: 18px; height: 20px; pointer-events: none; background: radial-gradient(circle at 50% 75%, #c4cde6 4px, transparent 5px) 0 0 / 28px 20px repeat-x; }
+    .app-content .card:not(.stat-card)::after { content: ""; position: absolute; top: -10px; inset-inline: 18px; height: 16px; pointer-events: none; background: linear-gradient(90deg, transparent 12px, #6b7599 12px 16px, transparent 16px) 0 0 / 28px 16px repeat-x; }
+
+    /* عنوان صفحه: خط ماژیک */
+    .app-content h1.h4 { display: table; border: 0; padding: 0 .5rem .5rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8C40 2 70 11 110 6s60-3 87 0' fill='none' stroke='%23ffc62b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% 12px no-repeat; }
+
+    /* زمینه‌ی کاغذ شطرنجی */
+    .app-content { background-image: linear-gradient(rgba(37,99,235,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.06) 1px, transparent 1px); background-size: 26px 26px; }
+
+    /* ورود و ثبت‌نام */
+    .board-side { background: radial-gradient(ellipse at 30% 20%, #3a6b57, #244a3c 70%); color: #f4f7ee; box-shadow: inset 0 0 0 14px #c98a4b, inset 0 0 50px rgba(0,0,0,.35); }
+    .board-side::before, .board-side::after { display: none; }
+    .board-side .brand-word, .board-side h2 { color: #ffd54f; }
+}
+
+/* کارت دانش‌آموزی زنده */
+.id-card { position: relative; max-width: 430px; margin-top: 1.5rem; background: #fffaec; color: #1e2a5e; border-radius: 16px; overflow: hidden; rotate: -2deg; box-shadow: 0 18px 30px -18px #000; }
+.id-head { display: flex; justify-content: space-between; align-items: center; background: #ffc62b; padding: .5rem 1rem; font: 400 1.3rem "Lalezar", sans-serif; }
+.id-body { display: flex; gap: 1rem; padding: 1rem; }
+.id-photo { flex: none; width: 82px; height: 100px; border-radius: 10px; background: #dfeaff; display: grid; place-items: center; }
+.id-photo::after { content: attr(data-initial); font: 400 3rem "Lalezar", sans-serif; }
+.id-card dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .75rem; margin: 0; align-content: center; min-width: 0; }
+.id-card dt { font-weight: 400; color: #5b6488; font-size: .85rem; }
+.id-card dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.id-stamp { position: absolute; left: .75rem; bottom: .6rem; rotate: -12deg; border: 2px solid #c2331f; color: #c2331f; border-radius: 8px; padding: 0 .6rem; font-family: "Lalezar", sans-serif; opacity: .8; }
+.board-side .id-card + .auth-features { margin-top: 1.5rem; gap: .5rem; }
+
+@media (max-width: 991.98px) {
+    .id-card { display: none; }
+    .board { padding: 1rem 1.25rem 1.5rem; }
+    .board-doodle { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ring-bell.ringing { animation: none; } }
