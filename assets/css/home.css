@@ -1,0 +1,65 @@
+/* صفحه اصلی: رنگ‌ها از تصویر میز مطالعه */
+.home { --plum: #46315a; --lilac: #a487ad; --orange: #f59a47; --honey: #ffc94f; --cream: #fff4d8; background: #fffaec; color: var(--plum); }
+html { scroll-behavior: smooth; }
+.home h1, .home h2, .home h3 { font-family: "Lalezar", "Estedad", Tahoma, sans-serif; font-weight: 400; }
+.home .app-navbar { background: var(--cream); padding: .75rem 0; }
+.home .app-brand { color: var(--plum); }
+.home .brand-mark { background: var(--honey); color: var(--plum); }
+
+.h-btn { display: inline-flex; align-items: center; justify-content: center; padding: .65rem 1.5rem; border-radius: 12px; font-weight: 700; text-decoration: none; border: 2px solid var(--plum); color: var(--plum); transition: background .2s, color .2s; }
+.h-btn:hover { background: var(--plum); color: #fff; }
+.h-btn.solid { background: var(--plum); color: #fff; }
+.h-btn.solid:hover { background: #2f2040; border-color: #2f2040; }
+.h-btn.small { padding: .35rem 1.1rem; }
+.home a:focus-visible, .home button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+.intro { background: var(--cream); padding: 3rem 0; }
+.intro-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+.intro h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.35; }
+.intro p { font-size: 1.1rem; max-width: 34rem; margin-bottom: 1.75rem; }
+.intro img { width: 100%; max-width: 430px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 40%; border-radius: 200px 200px 24px 24px; display: block; margin-inline: auto; }
+
+.roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding-block: 2.5rem; }
+.roles div { background: var(--cream); border-radius: 14px; text-align: center; padding: 1.25rem .75rem; }
+.roles h3 { font-size: 1.7rem; margin-bottom: .25rem; }
+.roles p { margin: 0; font-size: .9rem; }
+
+/* بخش پارالاکس: تصویر ثابت می‌ماند و محتوا از رویش رد می‌شود (روی گوشی هم کار می‌کند) */
+.parallax { position: relative; clip-path: inset(0); padding: 5rem 0 5.5rem; color: #fff; text-align: center; }
+.parallax-bg { position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(52, 33, 70, .7), rgba(52, 33, 70, .7)), url("../img/study-desk.jpg") center / cover no-repeat; }
+.two-tone { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 2.5rem; }
+.two-tone span { color: var(--honey); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); justify-content: center; gap: 1.5rem; list-style: none; padding: 0; margin: 0; }
+.steps li { background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .22); border-radius: 14px; padding: 1.5rem 1.25rem; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.steps b { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 1.25rem; border-radius: 50%; background: #fff; color: var(--plum); font: 400 2.2rem "Lalezar", sans-serif; }
+.steps h3 { font-size: 1.6rem; }
+.steps p { margin: 0; font-size: .92rem; line-height: 2; }
+
+.strip { background: var(--orange); padding: 1.25rem 0; }
+.strip .container { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1.25rem; }
+.strip h2 { font-size: 1.8rem; margin: 0; color: #33223f; }
+
+.features { padding-block: 4rem 2rem; text-align: center; }
+.features .two-tone span { color: #b45f12; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.feature-grid article { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 30px -22px rgba(70, 49, 90, .5); }
+.feature-grid h3 { background: var(--plum); color: #fff; margin: 0; padding: .9rem; font-size: 1.6rem; }
+.feature-grid article:nth-child(2) h3 { background: var(--orange); color: #33223f; }
+.feature-grid p { margin: 0; padding: 1.25rem; line-height: 2; }
+
+/* دکمه برگشت به بالا با حلقه پیشرفت اسکرول */
+.to-top { position: fixed; bottom: 1rem; left: 1rem; width: 52px; height: 52px; border: 0; border-radius: 50%; padding: 4px; z-index: 10; background: conic-gradient(var(--orange) calc(var(--p, 0) * 1%), #e8ddc4 0); opacity: 0; visibility: hidden; transition: opacity .2s; }
+.to-top.show { opacity: 1; visibility: visible; }
+.to-top span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #fff; color: var(--plum); font-size: 1.4rem; }
+
+@media (max-width: 991.98px) {
+    .intro-grid { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+    .intro p { margin-inline: auto; }
+    .intro img { max-width: 340px; }
+    .roles { grid-template-columns: 1fr 1fr; }
+    .steps, .feature-grid { grid-template-columns: minmax(0, 360px); justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .parallax-bg { position: absolute; }
+}
