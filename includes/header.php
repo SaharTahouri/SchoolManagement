@@ -38,7 +38,7 @@ $flash = getFlash();
     <div class="container-fluid px-3 px-md-4 d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-2">
         <button type="button" class="brand-mark ring-bell" title="زنگ بزن!" aria-label="زنگ بزن"><?php echo icon("bell"); ?></button>
-        <a href="<?php echo $baseUrl; ?>dashboard.php" class="app-brand">
+        <a href="<?php echo $baseUrl; ?>index.php" class="app-brand">
             <span class="brand-name">زنگ</span>
         </a>
         </div>
