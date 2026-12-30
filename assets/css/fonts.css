@@ -1,0 +1,32 @@
+/* فونت‌ها: Estedad برای متن، Lalezar برای تیترها */
+@font-face { font-family: "Estedad"; src: url("../fonts/estedad-arabic.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Estedad"; src: url("../fonts/estedad-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2212; }
+@font-face { font-family: "Lalezar"; src: url("../fonts/lalezar-arabic.woff2") format("woff2"); font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Lalezar"; src: url("../fonts/lalezar-latin.woff2") format("woff2"); font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2212; }
+
+:root { --bs-body-font-family: "Estedad", Tahoma, sans-serif; }
+body, button, input, select, textarea { font-family: var(--bs-body-font-family); }
+
+h1, h2, .h4, .app-content h1.h4, .hero-card h1, .auth-title, .auth-side h2,
+.brand-word, .brand-name, .stat-card .display-6, .stat-card .h5 {
+    font-family: "Lalezar", "Estedad", Tahoma, sans-serif;
+    font-weight: 400 !important;
+}
+.app-content h1.h4 { font-size: 1.9rem; }
+.auth-title { font-size: 2.3rem; }
+.auth-side h2 { font-size: 2.5rem; }
+.brand-name { font-size: 2rem; }
+
+/* تیترهای داخل پنل‌ها */
+h1, h2, h3, h4, h5, h6, .h4, .h5, .h6, .stat-title, .menu-title, .report-head h2 {
+    font-family: "Lalezar", "Estedad", Tahoma, sans-serif;
+    font-weight: 400 !important;
+}
+h2.h6 { font-size: 1.3rem; }
+.stat-title { font-size: 1.15rem; }
+.menu-title { font-size: 1.1rem; }
+.table > thead > tr > th { font-family: "Lalezar", "Estedad", sans-serif; font-weight: 400; font-size: 1.08rem; }
