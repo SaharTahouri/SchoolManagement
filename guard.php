@@ -8,13 +8,13 @@ if ($conn->connect_error) {
 }
 $conn->set_charset("utf8mb4");
 
-function redirectTo(string $path): void
+function redirectTo(string $path)
 {
     header("Location: " . BASE_URL . $path);
     exit;
 }
 
-function requireRole(array $allowedRoles): void
+function requireRole(array $allowedRoles)
 {
     global $conn;
 
@@ -26,7 +26,6 @@ function requireRole(array $allowedRoles): void
         redirectTo("login/login.php");
     }
 
-    // نقش و وضعیت هر بار از دیتابیس خوانده می‌شود، نه از نشست
     $userId = (int)$_SESSION["userId"];
     $stmt = $conn->prepare("SELECT role, status FROM users WHERE id = ?");
     $stmt->bind_param("i", $userId);

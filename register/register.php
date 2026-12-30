@@ -2,9 +2,9 @@
 session_start();
 include "../functions.php";
 
-// redirect to dashboard if user's already logged in
+// اگر کاربر وارد شده بود، به صفحه داشبورد هدایت شود
 if (isset($_SESSION["userId"])) {
-    header("location: ../dashboard.php");
+    header("location: ../index.php");
     exit;
 }
 
@@ -46,7 +46,7 @@ if (isset($_SESSION["old"])) {
                             <label for="first-name" class="form-label">نام</label>
                             <div class="input-wrap">
                                 <?php echo icon("user", "field-icon"); ?>
-                                <input type="text" class="<?php echo inputClass($errors, "firstName"); ?>" name="firstName" id="first-name" placeholder="کیمیا" value="<?php echo oldValue($old, "firstName"); ?>">
+                                <input type="text" class="<?php echo inputClass($errors, "firstName"); ?>" name="firstName" id="first-name" placeholder="زهرا" value="<?php echo oldValue($old, "firstName"); ?>">
                             </div>
                             <?php showError($errors, "firstName"); ?>
                         </div>
@@ -55,7 +55,7 @@ if (isset($_SESSION["old"])) {
                             <label for="last-name" class="form-label">نام خانوادگی</label>
                             <div class="input-wrap">
                                 <?php echo icon("user", "field-icon"); ?>
-                                <input type="text" class="<?php echo inputClass($errors, "lastName"); ?>" name="lastName" id="last-name" placeholder="حسینی" value="<?php echo oldValue($old, "lastName"); ?>">
+                                <input type="text" class="<?php echo inputClass($errors, "lastName"); ?>" name="lastName" id="last-name" placeholder="محمدی" value="<?php echo oldValue($old, "lastName"); ?>">
                             </div>
                             <?php showError($errors, "lastName"); ?>
                         </div>
@@ -64,7 +64,7 @@ if (isset($_SESSION["old"])) {
                             <label for="father-name" class="form-label">نام پدر</label>
                             <div class="input-wrap">
                                 <?php echo icon("user", "field-icon"); ?>
-                                <input type="text" class="<?php echo inputClass($errors, "fatherName"); ?>" name="fatherName" id="father-name" placeholder="غلام" value="<?php echo oldValue($old, "fatherName"); ?>">
+                                <input type="text" class="<?php echo inputClass($errors, "fatherName"); ?>" name="fatherName" id="father-name" placeholder="علی" value="<?php echo oldValue($old, "fatherName"); ?>">
                             </div>
                             <?php showError($errors, "fatherName"); ?>
                         </div>

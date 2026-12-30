@@ -5,7 +5,7 @@ requireRole(["principal"]);
 $settings = getSettings($conn);
 $term = $settings["currentTerm"];
 
-// ---------- Numbers of the cards ----------
+// تعداد روی کارت‌های خلاصه
 $studentCount = countFrom($conn, "SELECT COUNT(*) AS total FROM users WHERE role='student' AND status='active'");
 $classCount = countFrom($conn, "SELECT COUNT(*) AS total FROM classes");
 $pendingCount = countFrom($conn, "SELECT COUNT(*) AS total FROM users WHERE role='student' AND status='pending'");
@@ -15,7 +15,6 @@ $pendingCertificates = countFrom($conn, "SELECT COUNT(*) AS total FROM absence_j
 $staffCount = countFrom($conn, "SELECT COUNT(*) AS total FROM users WHERE role IN ('academic_vp', 'executive_vp') AND status='active'");
 $approvedClasses = countFromTerm($conn, "SELECT COUNT(*) AS total FROM term_status WHERE term=? AND status='approved'", $term);
 
-// every card: title, number, small note, link, color, icon
 $cards = [
     [
         "title" => "دانش‌آموزان فعال",

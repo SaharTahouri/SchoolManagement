@@ -3,7 +3,7 @@ session_start();
 include "../config.php";
 include "../functions.php";
 
-// only POST requests are accepted
+// فقط متد POST می‌تواند به این صفحه درخواست بزند
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("location: register.php");
     exit;
@@ -42,7 +42,7 @@ if (!preg_match('/^09\d{9}$/', $phoneNumber)) {
 if (!isValidNationalCode($nationalCode)) {
     $errors["nationalCode"] = "کد ملی نامعتبر است.";
 } else {
-    // check if national code is already registered
+    // آیا کد ملی از قبل وجود دارد
     $stm = $conn->prepare("SELECT id FROM users WHERE nationalCode=?");
     $stm->bind_param("s", $nationalCode);
     $stm->execute();
@@ -67,7 +67,7 @@ if ($userPassword !== $repeatPassword) {
     $errors["repeatPassword"] = "تکرار رمز عبور با رمز عبور یکسان نیست.";
 }
 
-// redirect back to the registration form if there are validation errors
+// اگر خطای اعتبارسنجی وجود داشته باشد، به صفحهٔ ثبت‌نام برمی‌گردد
 if (count($errors) > 0) {
     $_SESSION["errors"] = $errors;
     $_SESSION["old"] = [
@@ -82,7 +82,7 @@ if (count($errors) > 0) {
     exit;
 }
 
-// save user in db (always student role and pending status)
+// ذخیره کردن کاربر در دیتابیس (با نقش دانش‌آموز و وضعیت (status) pending)
 $hashedPassword = password_hash($userPassword, PASSWORD_DEFAULT);
 
 $stm = $conn->prepare("INSERT INTO users (nationalCode, firstName, lastName, fatherName, phoneNumber, password, role, status) VALUES (?, ?, ?, ?, ?, ?, 'student', 'pending')");

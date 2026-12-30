@@ -2,9 +2,9 @@
 session_start();
 include "../functions.php";
 
-// redirect to dashboard if user's already logged in
+// اگر کاربر وارد شده بود، به صفحه داشبورد هدایت شود
 if (isset($_SESSION["userId"])) {
-    header("location: ../dashboard.php");
+    header("location: ../index.php");
     exit;
 }
 
@@ -44,13 +44,6 @@ if (isset($_SESSION["success"])) {
             <div class="auth-box">
                 <h1 class="auth-title">ورود به حساب کاربری</h1>
                 <p class="auth-subtitle">برای ادامه، کد ملی و رمز عبور خود را وارد کنید.</p>
-
-                <?php if ($success !== "") { ?>
-                    <div class="alert-soft success">
-                        <?php echo icon("check"); ?>
-                        <span><?php echo htmlspecialchars($success); ?></span>
-                    </div>
-                <?php } ?>
 
                 <?php if (isset($errors["general"])) { ?>
                     <div class="alert-soft error">

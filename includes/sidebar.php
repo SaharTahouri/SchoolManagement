@@ -1,6 +1,5 @@
 <?php
-// Side menu. Each item: [link, title, icon]
-// Pages that are not built yet will show a 404 until someone creates them.
+
 $menus = [
     "principal" => [
         ["principal/index.php", "داشبورد", "chart"],
@@ -62,14 +61,14 @@ if (isset($menus[$_SESSION["role"]])) {
     $menuItems = $menus[$_SESSION["role"]];
 }
 
-// Current page like "principal/staff.php", used to highlight the active link
+// صفحهٔ کنونی برای مشخص کردن لینک فعال و تغییر استایل آن
 $currentPage = basename(dirname($_SERVER["SCRIPT_NAME"])) . "/" . basename($_SERVER["SCRIPT_NAME"]);
 ?>
 <aside class="app-sidebar">
     <div class="menu-title"><?php echo roleTitle($_SESSION["role"]); ?></div>
     <nav class="menu-list">
         <?php foreach ($menuItems as $item) { ?>
-            <a href="<?php echo $baseUrl . $item[0]; ?>" class="menu-link<?php echo ($currentPage === $item[0]) ? ' active' : ''; ?>">
+            <a href="<?php echo BASE_URL . $item[0]; ?>" class="menu-link<?php echo ($currentPage === $item[0]) ? ' active' : ''; ?>">
                 <?php echo icon($item[2]); ?>
                 <span><?php echo htmlspecialchars($item[1]); ?></span>
             </a>

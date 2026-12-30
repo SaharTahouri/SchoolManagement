@@ -84,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (count($errors) === 0) {
         // Random stored name; the original name is kept only for display
         $storedName = bin2hex(random_bytes(16)) . "." . $ext;
-        $folder = __DIR__ . "/../uploads/certificates/";
+        $folder = CERTIFICATE_PATH;
 
         if (!move_uploaded_file($_FILES["certificate"]["tmp_name"], $folder . $storedName)) {
             $errors["certificate"] = "ذخیره فایل ناموفق بود. دوباره تلاش کنید.";
