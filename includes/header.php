@@ -25,11 +25,11 @@ $flash = getFlash();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
-    <link rel="stylesheet" href="<?php echo $baseUrl; ?>assets/css/bootstrap.rtl.min.css">
-    <link rel="stylesheet" href="<?php echo $baseUrl; ?>assets/css/style.css">
-    <link rel="stylesheet" href="<?php echo $baseUrl; ?>assets/css/fonts.css">
-    <link rel="stylesheet" href="<?php echo $baseUrl; ?>assets/css/creative.css">
-    <link rel="icon" type="image/svg+xml" href="<?php echo $baseUrl; ?>assets/img/favicon.svg">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/fonts.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/creative.css">
+    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>assets/img/favicon.svg">
 </head>
 <body>
 <?php include __DIR__ . "/../icons.php"; ?>
@@ -38,7 +38,7 @@ $flash = getFlash();
     <div class="container-fluid px-3 px-md-4 d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-2">
         <button type="button" class="brand-mark ring-bell" title="زنگ بزن!" aria-label="زنگ بزن"><?php echo icon("bell"); ?></button>
-        <a href="<?php echo $baseUrl; ?>index.php" class="app-brand">
+        <a href="<?php echo BASE_URL; ?>dashboard.php" class="app-brand">
             <span class="brand-name">زنگ</span>
         </a>
         </div>
