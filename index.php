@@ -30,7 +30,7 @@ $isLoggedIn = isset($_SESSION["userId"]);
             </a>
             <div class="d-flex gap-2">
                 <?php if ($isLoggedIn) { ?>
-                    <a href="dashboard.php" class="h-btn small solid">پنل من</a>
+                    <a href="index.php" class="h-btn small solid">پنل من</a>
                 <?php } else { ?>
                     <a href="login/login.php" class="h-btn small">ورود</a>
                     <a href="register/register.php" class="h-btn small solid">ثبت‌نام</a>
@@ -46,7 +46,7 @@ $isLoggedIn = isset($_SESSION["userId"]);
                 <p>نمره‌ها، کارنامه، برنامه هفتگی و حضور و غیاب را از یک جا ببینید و مدیریت کنید.</p>
                 <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
                     <?php if ($isLoggedIn) { ?>
-                        <a href="dashboard.php" class="h-btn solid">رفتن به پنل من</a>
+                        <a href="index.php" class="h-btn solid">رفتن به پنل من</a>
                     <?php } else { ?>
                         <a href="login/login.php" class="h-btn solid">ورود به حساب</a>
                         <a href="register/register.php" class="h-btn">ثبت‌نام دانش‌آموز</a>
