@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z" />
+        <path d="M10 21a2.2 2.2 0 0 0 4 0" />
+    </symbol>
     <symbol id="i-cap" viewBox="0 0 24 24">
         <path d="M22 10 12 5 2 10l10 5 10-5z" />
         <path d="M6 12v5c3 2 9 2 12 0v-5" />

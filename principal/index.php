@@ -78,26 +78,17 @@ $pageTitle = "داشبورد";
 include "../includes/header.php";
 ?>
 
-<section class="hero-card gradient-surface mb-4">
-    <p class="mb-1 opacity-75">خوش آمدید</p>
-    <h1 class="fw-bold mb-0"><?php echo htmlspecialchars($_SESSION["fullName"]); ?></h1>
-    <span class="role-badge"><?php echo roleTitle($_SESSION["role"]); ?></span>
-    <p class="mt-3 mb-0 opacity-75">
-        <?php echo htmlspecialchars($settings["schoolName"]); ?>
-        - سال تحصیلی <?php echo htmlspecialchars($settings["academicYear"]); ?>
-        - <?php echo termTitle($term); ?>
-    </p>
-</section>
+<?php include "../includes/board.php"; ?>
 
 <div class="row g-3">
     <?php foreach ($cards as $card) { ?>
         <div class="col-sm-6 col-xl-4">
             <a href="<?php echo BASE_URL . $card["link"]; ?>" class="text-decoration-none text-reset d-block h-100">
-                <div class="card shadow-sm h-100" style="border-inline-start: 4px solid var(--bs-<?php echo $card["color"]; ?>);">
+                <div class="card stat-card tone-<?php echo $card["color"]; ?> h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-start">
-                            <span class="text-muted small"><?php echo htmlspecialchars($card["title"]); ?></span>
-                            <span class="text-<?php echo $card["color"]; ?>"><?php echo icon($card["icon"]); ?></span>
+                            <span class="stat-title"><?php echo htmlspecialchars($card["title"]); ?></span>
+                            <span class="stat-icon"><?php echo icon($card["icon"]); ?></span>
                         </div>
                         <div class="display-6 fw-bold my-1"><?php echo htmlspecialchars((string)$card["value"]); ?></div>
                         <div class="text-muted small"><?php echo htmlspecialchars($card["note"]); ?></div>

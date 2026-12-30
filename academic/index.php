@@ -19,25 +19,25 @@ $pageTitle = "داشبورد معاون آموزشی";
 include "../includes/header.php";
 ?>
 
-<h1 class="h4 mb-4">خوش آمدید، <?php echo htmlspecialchars($_SESSION["fullName"]); ?></h1>
+<?php include "../includes/board.php"; ?>
 
 <div class="row g-3 mb-4">
     <div class="col-md-4">
-        <div class="card shadow-sm h-100"><div class="card-body">
-            <div class="text-muted small">غیبت‌های امروز</div>
+        <div class="card stat-card tone-danger h-100"><div class="card-body">
+            <div class="stat-title">غیبت‌های امروز</div>
             <div class="h5 mb-0"><?php echo $todayAbsences; ?></div>
         </div></div>
     </div>
     <div class="col-md-4">
-        <div class="card shadow-sm h-100"><div class="card-body">
-            <div class="text-muted small">گواهی‌های در انتظار</div>
+        <div class="card stat-card tone-warning h-100"><div class="card-body">
+            <div class="stat-title">گواهی‌های در انتظار</div>
             <div class="h5 mb-2"><?php echo $pendingCerts; ?></div>
             <a href="justifications.php" class="btn btn-sm btn-outline-primary">بررسی</a>
         </div></div>
     </div>
     <div class="col-md-4">
-        <div class="card shadow-sm h-100"><div class="card-body">
-            <div class="text-muted small">تعداد کلاس‌ها</div>
+        <div class="card stat-card tone-success h-100"><div class="card-body">
+            <div class="stat-title">تعداد کلاس‌ها</div>
             <div class="h5 mb-0"><?php echo $classCount; ?></div>
         </div></div>
     </div>

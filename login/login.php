@@ -31,9 +31,12 @@ if (isset($_SESSION["success"])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ورود به سامانه</title>
+    <title>ورود به زنگ</title>
     <link rel="stylesheet" href="../assets/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/fonts.css">
+    <link rel="stylesheet" href="../assets/css/creative.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 </head>
 
 <body>
@@ -84,9 +87,12 @@ if (isset($_SESSION["success"])) {
             </div>
         </main>
 
-        <aside class="auth-side gradient-surface">
-            <div class="brand-logo"><?php echo icon("cap"); ?></div>
-            <h2>سامانه مدیریت مدرسه</h2>
+        <aside class="auth-side gradient-surface board-side">
+            <a href="../index.php" class="brand text-decoration-none" title="صفحه اصلی">
+                <div class="brand-logo"><?php echo icon("bell"); ?></div>
+                <span class="brand-word">زنگ</span>
+            </a>
+            <h2>زنگ مدرسه خورد!</h2>
             <p>مدیریت یکپارچه امور آموزشی و اجرایی مدرسه، با سطح دسترسی مشخص برای هر نقش.</p>
             <ul class="auth-features">
                 <li><span class="feature-icon"><?php echo icon("shield"); ?></span>ورود امن با کد ملی و رمز عبور رمزنگاری‌شده</li>
@@ -97,6 +103,7 @@ if (isset($_SESSION["success"])) {
     </div>
 
     <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/creative.js"></script>
 </body>
 
 </html>
